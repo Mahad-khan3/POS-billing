@@ -28,7 +28,7 @@ import {
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import gsap from 'gsap';
 import { useAuth } from '../context/AuthContext.jsx';
-import logo from '../assets/logo.png';
+import logo from '../assets/pos-logo.png';
 import ChangePasswordModal from './ChangePasswordModal.jsx';
 
 const navSections = [
@@ -188,7 +188,7 @@ export default function Layout() {
       >
         <div className="flex items-center justify-between px-4 py-4">
           <div className="flex flex-1 items-center justify-center">
-            <img src={logo} alt="POS System" className="block h-auto w-full max-w-[180px] object-contain" />
+            <img src={logo} alt="POS System" className="block h-20 w-20 object-contain" />
           </div>
           <button
             aria-label="Close sidebar"
