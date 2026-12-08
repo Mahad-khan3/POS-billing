@@ -1,0 +1,662 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ */
+/*  Premium Burgundy / White / Jet Black design system                */
+/*  Global tokens + base styles so every page inherits the look.       */
+/* ------------------------------------------------------------------ */
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Global density: slightly tighter spacing scale (default is 0.25rem) */
+  --spacing: 0.22rem;
+
+  /* Design tokens */
+  --color-burgundy-dark: #5E0B1F;
+  --color-burgundy: #7F1230;
+  --color-burgundy-light: #A31D3C;
+  --color-burgundy-soft: #FBE9ED;
+  --color-sidebar-bg: #000000;
+  --color-page-bg: #F5F3F4;
+  --color-card-bg: #FFFFFF;
+  --color-text: #1A1A1A;
+  --color-muted: #6B6B6B;
+  --color-border: #E5E1E3;
+
+  /* Brand aliases (used across app) */
+  --color-brand: #7F1230;
+  --color-brand-dark: #5E0B1F;
+  --color-brand-deep: #4a0512;
+  --color-brand-soft: #FBE9ED;
+
+  /* Inverted slate: low numbers = dark text, high numbers = light surfaces */
+  --color-slate-50: #1A1A1A;
+  --color-slate-100: #2a2a2a;
+  --color-slate-200: #3f3f3f;
+  --color-slate-300: #4b4b4b;
+  --color-slate-400: #6B6B6B;
+  --color-slate-500: #6B6B6B;
+  --color-slate-600: #8a8a8a;
+  --color-slate-700: #E5E1E3;
+  --color-slate-800: #EFEBEC;
+  --color-slate-900: #FFFFFF;
+  --color-slate-950: #F5F3F4;
+
+  /* Burgundy accent (replaces indigo across existing pages) */
+  --color-indigo-50: #FBE9ED;
+  --color-indigo-100: #FBE9ED;
+  --color-indigo-200: #f2c9d2;
+  --color-indigo-300: #A31D3C;
+  --color-indigo-400: #7F1230;
+  --color-indigo-500: #7F1230;
+  --color-indigo-600: #6a0f29;
+  --color-indigo-700: #5E0B1F;
+  --color-indigo-800: #4a0512;
+  --color-indigo-900: #33030d;
+
+  /* Status colors */
+  --color-emerald-50: #E7F7EC;
+  --color-emerald-100: #d1fae5;
+  --color-emerald-200: #15803D;
+  --color-emerald-300: #15803D;
+  --color-emerald-400: #16A34A;
+  --color-emerald-500: #16A34A;
+  --color-emerald-600: #15803D;
+  --color-emerald-700: #166534;
+
+  --color-amber-50: #FEF3E0;
+  --color-amber-100: #FEF3E0;
+  --color-amber-200: #B45309;
+  --color-amber-300: #B45309;
+  --color-amber-400: #F59E0B;
+  --color-amber-500: #F59E0B;
+  --color-amber-600: #B45309;
+
+  --color-rose-50: #FDE8E8;
+  --color-rose-100: #FDE8E8;
+  --color-rose-200: #B91C1C;
+  --color-rose-300: #DC2626;
+  --color-rose-400: #DC2626;
+  --color-rose-500: #DC2626;
+  --color-rose-600: #B91C1C;
+  --color-rose-700: #991B1B;
+
+  /* Neutralize disallowed palettes to on-brand tones */
+  --color-sky-50: #FBE9ED; --color-sky-100: #FBE9ED; --color-sky-200: #A31D3C; --color-sky-300: #7F1230; --color-sky-400: #7F1230; --color-sky-500: #7F1230; --color-sky-600: #5E0B1F; --color-sky-700: #5E0B1F;
+  --color-cyan-50: #FBE9ED; --color-cyan-100: #FBE9ED; --color-cyan-200: #A31D3C; --color-cyan-300: #7F1230; --color-cyan-400: #7F1230; --color-cyan-500: #7F1230; --color-cyan-600: #5E0B1F;
+  --color-teal-50: #FBE9ED; --color-teal-100: #FBE9ED; --color-teal-200: #A31D3C; --color-teal-300: #7F1230; --color-teal-400: #7F1230; --color-teal-500: #7F1230; --color-teal-600: #5E0B1F;
+  --color-violet-50: #FBE9ED; --color-violet-100: #FBE9ED; --color-violet-200: #A31D3C; --color-violet-300: #7F1230; --color-violet-400: #7F1230; --color-violet-500: #7F1230; --color-violet-600: #5E0B1F; --color-violet-700: #5E0B1F;
+  --color-blue-50: #FBE9ED; --color-blue-100: #FBE9ED; --color-blue-200: #A31D3C; --color-blue-300: #7F1230; --color-blue-400: #7F1230; --color-blue-500: #7F1230; --color-blue-600: #5E0B1F;
+  --color-purple-50: #FBE9ED; --color-purple-100: #FBE9ED; --color-purple-200: #A31D3C; --color-purple-300: #7F1230; --color-purple-400: #7F1230; --color-purple-500: #7F1230; --color-purple-600: #5E0B1F;
+  --color-orange-50: #FEF3E0; --color-orange-100: #FEF3E0; --color-orange-200: #B45309; --color-orange-300: #B45309; --color-orange-400: #B45309; --color-orange-500: #F59E0B; --color-orange-600: #92400e;
+  --color-lime-50: #FBE9ED; --color-lime-100: #FBE9ED; --color-lime-200: #A31D3C; --color-lime-300: #7F1230; --color-lime-400: #7F1230; --color-lime-500: #7F1230; --color-lime-600: #5E0B1F;
+}
+
+:root {
+  --burgundy-dark: #5E0B1F;
+  --burgundy: #7F1230;
+  --burgundy-light: #A31D3C;
+  --burgundy-soft: #FBE9ED;
+  --sidebar-bg: #000000;
+  --page-bg: #F5F3F4;
+  --card-bg: #FFFFFF;
+  --text: #1A1A1A;
+  --muted: #6B6B6B;
+  --border: #E5E1E3;
+  --status-green: #16A34A;
+  --status-green-bg: #E7F7EC;
+  --status-orange: #F59E0B;
+  --status-orange-bg: #FEF3E0;
+  --status-red: #DC2626;
+  --status-red-bg: #FDE8E8;
+  --gradient-main: linear-gradient(90deg, #5E0B1F 0%, #A31D3C 100%);
+  --shadow-card: 0 6px 20px rgba(94, 11, 31, 0.10);
+  --radius-control: 10px;
+  --radius-card: 16px;
+  --radius-pill: 999px;
+}
+
+html {
+  font-family: var(--font-sans);
+  color-scheme: light;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--page-bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* App shell */
+.app-shell {
+  background-color: var(--page-bg);
+  position: relative;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Premium top header: burgundy gradient + layered diagonal shapes    */
+/* ------------------------------------------------------------------ */
+.app-topbar {
+  background-color: #410113;
+  background-image:
+    /* soft curved highlight, top-right */
+    radial-gradient(150% 220% at 100% 0%, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0) 55%),
+    /* curved dark shade, bottom-left */
+    radial-gradient(130% 200% at 0% 100%, rgba(0, 0, 0, 0.30) 0%, rgba(0, 0, 0, 0) 52%),
+    /* diagonal accent band */
+    linear-gradient(115deg, rgba(255, 255, 255, 0) 0 56%, rgba(255, 255, 255, 0.05) 56% 68%, rgba(255, 255, 255, 0) 68% 100%),
+    /* thin diagonal light streak */
+    linear-gradient(115deg, rgba(255, 255, 255, 0) 0 74%, rgba(255, 255, 255, 0.05) 74% 78%, rgba(255, 255, 255, 0) 78% 100%),
+    /* base */
+    linear-gradient(100deg, #410113 0%, #410113 100%);
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Dashboard design system (shared cards + skeleton tokens)           */
+/* ------------------------------------------------------------------ */
+.dash-card {
+  background: #ffffff;
+  border: 1px solid #f0e9ec;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(94, 11, 31, 0.08);
+  transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+}
+
+.dash-card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(94, 11, 31, 0.14);
+}
+
+.dash-panel {
+  background: #ffffff;
+  border: 1px solid #f0e9ec;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(94, 11, 31, 0.08);
+  overflow: hidden;
+}
+
+.dash-panel-header {
+  border-bottom: 1px solid #f3edef;
+}
+
+.dash-row-hover {
+  transition: background-color 150ms ease;
+}
+
+.dash-row-hover:hover {
+  background: #fbf3f5;
+}
+
+.dash-skeleton {
+  background: linear-gradient(90deg, #f1e9ec 0%, #f8eff2 40%, #f1e9ec 80%);
+  background-size: 200% 100%;
+  animation: dash-shimmer 1.4s ease-in-out infinite;
+  border-radius: 12px;
+}
+
+@keyframes dash-shimmer {
+  0% {
+    background-position: 160% 0;
+  }
+  100% {
+    background-position: -160% 0;
+  }
+}
+
+/* Burgundy table headers across the app */
+table thead {
+  background: var(--gradient-main);
+}
+
+table thead th {
+  color: #ffffff !important;
+  font-weight: 700;
+  font-size: 12px !important;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  border-bottom: none !important;
+}
+
+table thead tr {
+  border-color: transparent !important;
+}
+
+/* Soft lift for content cards */
+main .rounded-xl,
+main .rounded-2xl {
+  box-shadow: 0 1px 2px rgba(26, 26, 26, 0.04), 0 4px 14px rgba(94, 11, 31, 0.05);
+}
+
+/* Form focus ring */
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--burgundy-light) !important;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(163, 29, 60, 0.15);
+}
+
+select option {
+  color: var(--text);
+  background: #ffffff;
+}
+
+.no-focus-ring:focus {
+  box-shadow: none !important;
+}
+
+/* Selection */
+::selection {
+  background: rgba(127, 18, 48, 0.14);
+  color: var(--burgundy-dark);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: #d8d2d5;
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover { background: #c7bec2; background-clip: content-box; }
+
+/* Shared control styles */
+.ui-input {
+  height: 40px;
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid #DDD6D9;
+  background: #FFFFFF;
+  padding: 0 12px;
+  font-size: 14px;
+  color: var(--text);
+  transition: border-color 150ms, box-shadow 150ms, background-color 150ms;
+}
+.ui-input::placeholder { color: #9a9497; }
+.ui-input:hover { border-color: #cfc6ca; }
+.ui-input:focus {
+  border-color: var(--burgundy-light) !important;
+  box-shadow: 0 0 0 3px rgba(163, 29, 60, 0.15);
+}
+
+.ui-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 10px;
+  background: var(--gradient-main);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 6px 16px rgba(94, 11, 31, 0.30);
+  transition: transform 150ms, box-shadow 150ms, filter 150ms;
+}
+.ui-btn-primary:hover { box-shadow: 0 10px 22px rgba(94, 11, 31, 0.36); transform: translateY(-1px); filter: brightness(1.03); }
+.ui-btn-primary:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+.ui-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 10px;
+  background: #FFFFFF;
+  color: var(--burgundy-light);
+  font-size: 14px;
+  font-weight: 600;
+  border: 1.5px solid var(--burgundy-light);
+  transition: background-color 150ms, border-color 150ms, color 150ms;
+}
+.ui-btn-secondary:hover { background: var(--burgundy-soft); }
+
+/* Toggle switch */
+.toggle-track {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 44px;
+  height: 24px;
+  border-radius: 999px;
+  padding: 2px;
+  transition: background-color 180ms ease;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.toggle-track.on { background: var(--burgundy); }
+.toggle-track.off { background: #d1cacc; }
+.toggle-knob {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+  transition: transform 180ms ease;
+}
+.toggle-track.on .toggle-knob { transform: translateX(20px); }
+.toggle-track.off .toggle-knob { transform: translateX(0); }
+
+/* ------------------------------------------------------------------ */
+/*  POS Billing — shared tokens + components                           */
+/*  Scoped with .pos-* so other pages are unaffected.                  */
+/* ------------------------------------------------------------------ */
+:root {
+  --pos-card-border: #F0E9EC;
+  --pos-image-tile: #FAF7F8;
+  --pos-row-bg: #FBF7F8;
+  --pos-selected-bg: #FFF9FA;
+  --pos-cart-border: #E7B9C4;
+  --pos-divider: #EEE9EB;
+  --pos-dash: #D9C3CA;
+  --pos-shadow-card: 0 6px 20px rgba(94, 11, 31, 0.08);
+  --pos-shadow-card-hover: 0 10px 26px rgba(94, 11, 31, 0.16);
+  --pos-shadow-panel: 0 8px 24px rgba(94, 11, 31, 0.12);
+  --pos-shadow-add: 0 4px 10px rgba(94, 11, 31, 0.30);
+}
+
+/* Select with leading icon + trailing chevron */
+.pos-select {
+  height: 40px;
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 0 34px 0 36px;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+.pos-select.is-plain { padding-left: 12px; }
+.pos-select.is-tall { height: 44px; }
+.pos-select.is-compact { height: 36px; font-size: 12px; }
+.pos-select:hover { border-color: #d5ced1; }
+.pos-select:focus {
+  border-color: var(--burgundy-light) !important;
+  box-shadow: 0 0 0 3px rgba(163, 29, 60, 0.15);
+  outline: none;
+}
+
+/* Product card */
+.pos-product-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-radius: 14px;
+  border: 1px solid var(--pos-card-border);
+  background: var(--card-bg);
+  padding: 12px;
+  text-align: left;
+  cursor: pointer;
+  outline: none;
+  box-shadow: var(--pos-shadow-card);
+  transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease,
+    background-color 200ms ease;
+}
+.pos-product-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--burgundy-light);
+  box-shadow: var(--pos-shadow-card-hover);
+}
+.pos-product-card:focus-visible {
+  border-color: var(--burgundy-light);
+  box-shadow: 0 0 0 3px rgba(163, 29, 60, 0.15);
+}
+.pos-product-card.is-selected {
+  border: 1.5px solid var(--burgundy-light);
+  background: var(--pos-selected-bg);
+}
+.pos-product-card.is-out {
+  opacity: 0.6;
+  cursor: not-allowed;
+  border-color: var(--pos-card-border);
+  box-shadow: none;
+}
+.pos-product-card.is-out:hover {
+  transform: none;
+  border-color: var(--pos-card-border);
+  box-shadow: none;
+}
+.pos-product-card.is-out .pos-product-image img { filter: grayscale(1); }
+
+.pos-product-image {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 96px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--pos-image-tile);
+}
+.pos-product-image img {
+  height: 100%;
+  width: 100%;
+  object-fit: contain;
+}
+
+/* Round gradient add button */
+.pos-add-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  width: 30px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  color: #ffffff;
+  background: var(--gradient-main);
+  box-shadow: var(--pos-shadow-add);
+  transition: filter 150ms ease, transform 150ms ease;
+}
+.pos-add-btn:hover { filter: brightness(1.08); }
+.pos-add-btn:disabled {
+  background: #C9C2C4;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/* Hint bar under the product grid */
+.pos-hint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 10px;
+  background: rgba(251, 233, 237, 0.85);
+  padding: 10px 12px;
+  color: #555555;
+  font-size: 13px;
+}
+
+/* Cart panel + rows */
+.pos-cart {
+  border: 1.5px solid var(--pos-cart-border);
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: var(--pos-shadow-panel);
+  overflow: hidden;
+}
+.pos-cart-item {
+  border-radius: 10px;
+  border: 1px solid var(--pos-card-border);
+  background: var(--pos-row-bg);
+  padding: 8px 10px;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+.pos-cart-item:hover {
+  border-color: #E7B9C4;
+  box-shadow: 0 2px 8px rgba(94, 11, 31, 0.06);
+}
+
+/* Premium thin scrollbar for the cart body */
+.pos-cart-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(163, 29, 60, 0.3) transparent;
+}
+.pos-cart-scroll::-webkit-scrollbar { width: 8px; }
+.pos-cart-scroll::-webkit-scrollbar-thumb {
+  background: rgba(163, 29, 60, 0.28);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+.pos-cart-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(163, 29, 60, 0.45);
+  background-clip: content-box;
+}
+
+/* Quantity stepper */
+.pos-stepper-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 26px;
+  width: 26px;
+  flex-shrink: 0;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  color: var(--burgundy);
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+.pos-stepper-btn:hover {
+  background: var(--burgundy-soft);
+  border-color: #d5ced1;
+}
+.pos-stepper-input {
+  height: 26px;
+  width: 44px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  text-align: center;
+  font-weight: 700;
+  font-size: 11px;
+  color: var(--text);
+  outline: none;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+.pos-stepper-input:focus {
+  border-color: var(--burgundy-light) !important;
+  box-shadow: 0 0 0 3px rgba(163, 29, 60, 0.15);
+}
+
+/* Primary save button */
+.pos-btn-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  width: 100%;
+  border-radius: 10px;
+  background: var(--gradient-main);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 8px 20px rgba(94, 11, 31, 0.30);
+  transition: transform 150ms ease, filter 150ms ease, box-shadow 150ms ease;
+}
+.pos-btn-primary:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+  box-shadow: 0 10px 24px rgba(94, 11, 31, 0.36);
+}
+.pos-btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  filter: none;
+  box-shadow: 0 4px 12px rgba(94, 11, 31, 0.18);
+}
+
+/* Small ghost/outline button */
+.pos-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 9px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  color: var(--burgundy);
+  font-size: 12px;
+  font-weight: 600;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+.pos-btn-ghost:hover {
+  background: var(--burgundy-soft);
+  border-color: var(--burgundy-light);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Global compact density                                            */
+/*  Scoped to page content (<main>) and the standalone login screen so  */
+/*  the sidebar, top bar and brand colors stay exactly the same.        */
+/* ------------------------------------------------------------------ */
+
+/* Typography: trim oversized arbitrary sizes used across pages */
+main .text-\[34px\], .auth-page .text-\[34px\] { font-size: 28px; }
+main .text-\[32px\], .auth-page .text-\[32px\] { font-size: 26px; }
+main .text-\[28px\], .auth-page .text-\[28px\] { font-size: 22px; }
+main .text-\[26px\], .auth-page .text-\[26px\] { font-size: 21px; }
+main .text-\[22px\], .auth-page .text-\[22px\] { font-size: 18px; }
+main .text-\[20px\], .auth-page .text-\[20px\] { font-size: 17px; }
+main .text-\[18px\], .auth-page .text-\[18px\] { font-size: 16px; }
+main .text-\[17px\], .auth-page .text-\[17px\] { font-size: 15px; }
+main .text-\[16px\], .auth-page .text-\[16px\] { font-size: 15px; }
+main .text-\[15px\], .auth-page .text-\[15px\] { font-size: 14px; }
+main .text-\[14px\], .auth-page .text-\[14px\] { font-size: 13px; }
+main .text-\[13px\], .auth-page .text-\[13px\] { font-size: 12px; }
+
+/* Typography: trim oversized utility sizes */
+main .text-3xl, .auth-page .text-3xl { font-size: 1.625rem; line-height: 1.25; }
+main .text-2xl, .auth-page .text-2xl { font-size: 1.375rem; line-height: 1.3; }
+main .text-xl, .auth-page .text-xl { font-size: 1.125rem; line-height: 1.4; }
+main .text-lg, .auth-page .text-lg { font-size: 1rem; line-height: 1.45; }
+main .text-base, .auth-page .text-base { font-size: 0.9375rem; }
+main .text-sm, .auth-page .text-sm { font-size: 0.8125rem; }
+
+/* Control / card heights */
+main .h-\[70px\] { height: 56px; }
+main .h-\[60px\] { height: 50px; }
+main .h-\[54px\] { height: 46px; }
+main .h-\[46px\] { height: 40px; }
+main .w-\[46px\] { width: 40px; }
+main .h-\[44px\] { height: 40px; }
+main .h-\[42px\] { height: 38px; }
+main .h-\[38px\] { height: 36px; }
+main .min-h-\[90px\] { min-height: 76px; }
+main .min-h-\[96px\] { min-height: 80px; }
+
+/* Gaps / horizontal & vertical padding for oversized controls */
+main .gap-\[14px\] { gap: 10px; }
+main .gap-\[11px\] { gap: 9px; }
+main .px-\[22px\] { padding-left: 16px; padding-right: 16px; }
+main .px-\[18px\] { padding-left: 14px; padding-right: 14px; }
+main .px-\[14px\] { padding-left: 10px; padding-right: 10px; }
+main .py-\[10px\] { padding-top: 8px; padding-bottom: 8px; }
+main .py-\[7px\] { padding-top: 6px; padding-bottom: 6px; }
+main .p-\[16px_18px\] { padding: 12px 14px; }
+
+/* Tables: compact headers and rows without touching empty-state spacing */
+main table thead th { padding: 9px 12px !important; }
+main table thead tr { height: 42px; }
+main table tbody tr { height: 52px; }
+main table tbody .px-5 { padding-left: 12px; padding-right: 12px; }
+main table tbody .px-4 { padding-left: 10px; padding-right: 10px; }
+main table .py-3 { padding-top: 8px; padding-bottom: 8px; }
