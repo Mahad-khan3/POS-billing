@@ -41,7 +41,7 @@ export default function Login() {
   return (
     <div className="auth-page grid min-h-screen bg-[#f4f5f7] lg:grid-cols-2">
       {/* Brand panel */}
-      <div className="relative hidden overflow-hidden bg-gradient-to-br from-[#7A0A1E] via-[#5C0716] to-[#3a0410] p-12 text-white lg:flex lg:flex-col lg:justify-between">
+      <div className="relative hidden overflow-hidden bg-gradient-to-br from-[#7A0A1E] via-[#5C0716] to-[#3a0410] p-12 pl-20 text-white lg:flex lg:flex-col lg:justify-between lg:pl-24">
         <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-white/10 blur-2xl" />
         <div className="pointer-events-none absolute -bottom-24 -left-16 h-72 w-72 rounded-full bg-black/20 blur-2xl" />
 
@@ -49,7 +49,7 @@ export default function Login() {
           <img
             src={posLogo}
             alt="POS System"
-            className="block h-40 w-40 object-contain drop-shadow-[0_10px_30px_rgba(0,0,0,0.35)]"
+            className="block h-64 w-64 object-contain drop-shadow-[0_10px_30px_rgba(0,0,0,0.35)]"
           />
         </div>
 
