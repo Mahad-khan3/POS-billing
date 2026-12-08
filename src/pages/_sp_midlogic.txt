@@ -1,0 +1,325 @@
+function SalesTab({ productId, onOpenSale }) {
+  const [rows, setRows] = useState([]);
+  const [pagination, setPagination] = useState({ page: 1, pages: 1, total: 0 });
+  const [page, setPage] = useState(1);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+
+  const load = useCallback(async () => {
+    setLoading(true);
+    setError('');
+    try {
+      const response = await apiFetch(
+        `/stock/products/${productId}/sales?page=${page}&limit=15`
+      );
+      setRows(response.data || []);
+      setPagination(response.pagination || { page: 1, pages: 1, total: 0 });
+    } catch (err) {
+      setError(err.message);
+      setRows([]);
+    } finally {
+      setLoading(false);
+    }
+  }, [productId, page]);
+
+  useEffect(() => {
+    load();
+  }, [load]);
+
+  return (
+    <div className="space-y-3">
+      {error && <p className="rounded-lg bg-rose-500/10 px-3 py-2 text-sm text-rose-300">{error}</p>}
+      <div className="overflow-hidden rounded-xl border border-slate-800 bg-slate-900">
+        <div className="overflow-x-auto">
+          <table className="w-full text-left text-sm">
+            <thead className="border-b border-slate-800 bg-slate-950 text-xs uppercase text-slate-500">
+              <tr>
+                <th className="px-4 py-3">Invoice</th>
+                <th className="px-4 py-3">Date</th>
+                <th className="px-4 py-3">Customer</th>
+                <th className="px-4 py-3">Salesman</th>
+                <th className="px-4 py-3 text-right">Qty</th>
+                <th className="px-4 py-3 text-right">Unit Price</th>
+                <th className="px-4 py-3 text-right">Subtotal</th>
+                <th className="px-4 py-3">Payment</th>
+                <th className="px-4 py-3">Status</th>
+                <th className="px-4 py-3 text-right">View</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-800">
+              {loading ? (
+                <tr>
+                  <td colSpan={10} className="px-4 py-10 text-center text-slate-500">
+                    <LoaderCircle size={18} className="mx-auto animate-spin" />
+                  </td>
+                </tr>
+              ) : rows.length === 0 ? (
+                <tr>
+                  <td colSpan={10} className="px-4 py-10 text-center text-slate-500">
+                    No sales recorded for this product
+                  </td>
+                </tr>
+              ) : (
+                rows.map((row) => (
+                  <tr key={row.saleId} className="text-slate-300">
+                    <td className="px-4 py-3 font-medium text-slate-100">{row.invoiceNumber}</td>
+                    <td className="px-4 py-3 text-xs text-slate-500">{formatDateTime(row.soldAt)}</td>
+                    <td className="px-4 py-3">{row.customerName}</td>
+                    <td className="px-4 py-3 text-xs text-slate-500">{row.workerName || '-'}</td>
+                    <td className="px-4 py-3 text-right">{row.quantity}</td>
+                    <td className="px-4 py-3 text-right text-slate-400">{money(row.unitPrice)}</td>
+                    <td className="px-4 py-3 text-right font-semibold">{money(row.lineSubtotal)}</td>
+                    <td className="px-4 py-3">
+                      <span
+                        className={`rounded-full px-2 py-0.5 text-xs font-semibold ${
+                          paymentTone[row.paymentStatus] || ''
+                        }`}
+                      >
+                        {row.paymentStatus}
+                      </span>
+                    </td>
+                    <td className="px-4 py-3">
+                      <span
+                        className={`rounded-full px-2 py-0.5 text-xs font-semibold ${
+                          statusTone[row.status] || ''
+                        }`}
+                      >
+                        {row.status}
+                      </span>
+                    </td>
+                    <td className="px-4 py-3 text-right">
+                      <button
+                        onClick={() => onOpenSale(row.saleId)}
+                        title="View invoice"
+                        className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-slate-200"
+                      >
+                        <Eye size={15} />
+                      </button>
+                    </td>
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </table>
+        </div>
+        <Pagination pagination={pagination} page={page} setPage={setPage} unit="sales" />
+      </div>
+    </div>
+  );
+}
+
+function ReturnsTab({ productId }) {
+  const [rows, setRows] = useState([]);
+  const [totals, setTotals] = useState({ quantity: 0, refund: 0 });
+  const [pagination, setPagination] = useState({ page: 1, pages: 1, total: 0 });
+  const [page, setPage] = useState(1);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+
+  const load = useCallback(async () => {
+    setLoading(true);
+    setError('');
+    try {
+      const response = await apiFetch(
+        `/stock/products/${productId}/returns?page=${page}&limit=15`
+      );
+      setRows(response.data || []);
+      setTotals(response.totals || { quantity: 0, refund: 0 });
+      setPagination(response.pagination || { page: 1, pages: 1, total: 0 });
+    } catch (err) {
+      setError(err.message);
+      setRows([]);
+    } finally {
+      setLoading(false);
+    }
+  }, [productId, page]);
+
+  useEffect(() => {
+    load();
+  }, [load]);
+
+  return (
+    <div className="space-y-3">
+      <div className="grid grid-cols-2 gap-3 sm:max-w-md">
+        <SummaryCard label="Total Returned Units" value={count(totals.quantity)} tone="text-[#800020]" />
+        <SummaryCard label="Total Refunded" value={money(totals.refund)} tone="text-amber-300" />
+      </div>
+
+      {error && <p className="rounded-lg bg-rose-500/10 px-3 py-2 text-sm text-rose-300">{error}</p>}
+
+      <div className="overflow-hidden rounded-xl border border-slate-800 bg-slate-900">
+        <div className="overflow-x-auto">
+          <table className="w-full text-left text-sm">
+            <thead className="border-b border-slate-800 bg-slate-950 text-xs uppercase text-slate-500">
+              <tr>
+                <th className="px-4 py-3">Return #</th>
+                <th className="px-4 py-3">Invoice</th>
+                <th className="px-4 py-3">Date</th>
+                <th className="px-4 py-3">Customer</th>
+                <th className="px-4 py-3 text-right">Qty</th>
+                <th className="px-4 py-3 text-right">Refund</th>
+                <th className="px-4 py-3">Restocked</th>
+                <th className="px-4 py-3">Reason</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-800">
+              {loading ? (
+                <tr>
+                  <td colSpan={8} className="px-4 py-10 text-center text-slate-500">
+                    <LoaderCircle size={18} className="mx-auto animate-spin" />
+                  </td>
+                </tr>
+              ) : rows.length === 0 ? (
+                <tr>
+                  <td colSpan={8} className="px-4 py-10 text-center text-slate-500">
+                    No returns recorded for this product
+                  </td>
+                </tr>
+              ) : (
+                rows.map((row) => (
+                  <tr key={row.returnId} className="text-slate-300">
+                    <td className="px-4 py-3 font-medium text-slate-100">{row.returnNumber}</td>
+                    <td className="px-4 py-3 text-xs text-slate-400">{row.invoiceNumber}</td>
+                    <td className="px-4 py-3 text-xs text-slate-500">{formatDate(row.returnedAt)}</td>
+                    <td className="px-4 py-3">{row.customerName}</td>
+                    <td className="px-4 py-3 text-right">{row.quantity}</td>
+                    <td className="px-4 py-3 text-right font-semibold text-amber-300">
+                      {money(row.refundAmount)}
+                    </td>
+                    <td className="px-4 py-3">
+                      <span
+                        className={`rounded-full px-2 py-0.5 text-xs ${
+                          row.restock
+                            ? 'bg-emerald-500/10 text-emerald-300'
+                            : 'bg-slate-800 text-slate-400'
+                        }`}
+                      >
+                        {row.restock ? 'Yes' : 'No'}
+                      </span>
+                    </td>
+                    <td className="max-w-[220px] truncate px-4 py-3 text-xs text-slate-500">
+                      {row.reason || '-'}
+                    </td>
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </table>
+        </div>
+        <Pagination pagination={pagination} page={page} setPage={setPage} unit="returns" />
+      </div>
+    </div>
+  );
+}
+
+function PurchasesTab({ productId, onOpenPurchase }) {
+  const [rows, setRows] = useState([]);
+  const [totals, setTotals] = useState({ ordered: 0, received: 0, value: 0 });
+  const [pagination, setPagination] = useState({ page: 1, pages: 1, total: 0 });
+  const [page, setPage] = useState(1);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+
+  const load = useCallback(async () => {
+    setLoading(true);
+    setError('');
+    try {
+      const response = await apiFetch(
+        `/stock/products/${productId}/purchases?page=${page}&limit=15`
+      );
+      setRows(response.data || []);
+      setTotals(response.totals || { ordered: 0, received: 0, value: 0 });
+      setPagination(response.pagination || { page: 1, pages: 1, total: 0 });
+    } catch (err) {
+      setError(err.message);
+      setRows([]);
+    } finally {
+      setLoading(false);
+    }
+  }, [productId, page]);
+
+  useEffect(() => {
+    load();
+  }, [load]);
+
+  return (
+    <div className="space-y-3">
+      <div className="grid grid-cols-3 gap-3 sm:max-w-2xl">
+        <SummaryCard label="Ordered Units" value={count(totals.ordered)} />
+        <SummaryCard label="Received Units" value={count(totals.received)} tone="text-emerald-300" />
+        <SummaryCard label="Purchase Value" value={money(totals.value)} />
+      </div>
+
+      {error && <p className="rounded-lg bg-rose-500/10 px-3 py-2 text-sm text-rose-300">{error}</p>}
+
+      <div className="overflow-hidden rounded-xl border border-slate-800 bg-slate-900">
+        <div className="overflow-x-auto">
+          <table className="w-full text-left text-sm">
+            <thead className="border-b border-slate-800 bg-slate-950 text-xs uppercase text-slate-500">
+              <tr>
+                <th className="px-4 py-3">Invoice</th>
+                <th className="px-4 py-3">Supplier</th>
+                <th className="px-4 py-3">Date</th>
+                <th className="px-4 py-3 text-right">Ordered</th>
+                <th className="px-4 py-3 text-right">Received</th>
+                <th className="px-4 py-3 text-right">Returned</th>
+                <th className="px-4 py-3 text-right">Unit Cost</th>
+                <th className="px-4 py-3 text-right">Subtotal</th>
+                <th className="px-4 py-3">Status</th>
+                <th className="px-4 py-3 text-right">View</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-800">
+              {loading ? (
+                <tr>
+                  <td colSpan={10} className="px-4 py-10 text-center text-slate-500">
+                    <LoaderCircle size={18} className="mx-auto animate-spin" />
+                  </td>
+                </tr>
+              ) : rows.length === 0 ? (
+                <tr>
+                  <td colSpan={10} className="px-4 py-10 text-center text-slate-500">
+                    No purchases recorded for this product
+                  </td>
+                </tr>
+              ) : (
+                rows.map((row) => (
+                  <tr key={row.purchaseId} className="text-slate-300">
+                    <td className="px-4 py-3 font-medium text-slate-100">{row.invoiceNumber}</td>
+                    <td className="px-4 py-3">{row.supplierName}</td>
+                    <td className="px-4 py-3 text-xs text-slate-500">{formatDate(row.purchasedAt)}</td>
+                    <td className="px-4 py-3 text-right">{row.quantity}</td>
+                    <td className="px-4 py-3 text-right text-emerald-300">{row.receivedQuantity}</td>
+                    <td className="px-4 py-3 text-right text-amber-300">{row.returnedQuantity}</td>
+                    <td className="px-4 py-3 text-right text-slate-400">{money(row.unitCost)}</td>
+                    <td className="px-4 py-3 text-right font-semibold">{money(row.lineSubtotal)}</td>
+                    <td className="px-4 py-3">
+                      <span
+                        className={`rounded-full px-2 py-0.5 text-xs font-semibold ${
+                          purchaseTone[row.status] || ''
+                        }`}
+                      >
+                        {row.status}
+                      </span>
+                    </td>
+                    <td className="px-4 py-3 text-right">
+                      <button
+                        onClick={() => onOpenPurchase(row.purchaseId)}
+                        title="View purchase"
+                        className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-slate-200"
+                      >
+                        <Eye size={15} />
+                      </button>
+                    </td>
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </table>
+        </div>
+        <Pagination pagination={pagination} page={page} setPage={setPage} unit="purchases" />
+      </div>
+    </div>
+  );
+}
+
