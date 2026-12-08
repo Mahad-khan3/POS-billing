@@ -9,7 +9,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.jsx';
-import logo from '../assets/logo.png';
+import posLogo from '../assets/pos-logo.png';
 
 const highlights = [
   'Real-time sales & inventory tracking',
@@ -47,9 +47,9 @@ export default function Login() {
 
         <div className="relative flex items-center">
           <img
-            src={logo}
+            src={posLogo}
             alt="POS System"
-            className="block w-full max-w-[300px] object-contain drop-shadow-[0_10px_30px_rgba(0,0,0,0.35)]"
+            className="block h-40 w-40 object-contain drop-shadow-[0_10px_30px_rgba(0,0,0,0.35)]"
           />
         </div>
 
@@ -79,8 +79,8 @@ export default function Login() {
       <div className="flex items-center justify-center p-6 sm:p-10">
         <div className="w-full max-w-md">
           <div className="mb-8 flex items-center justify-center lg:hidden">
-            <div className="inline-flex items-center justify-center rounded-2xl bg-gradient-to-br from-[#7A0A1E] to-[#5C0716] px-6 py-4 shadow-[0_14px_30px_-12px_rgba(122,10,30,0.8)]">
-              <img src={logo} alt="POS System" className="block h-12 w-auto object-contain" />
+            <div className="inline-flex items-center justify-center rounded-2xl bg-gradient-to-br from-[#7A0A1E] to-[#5C0716] px-5 py-4 shadow-[0_14px_30px_-12px_rgba(122,10,30,0.8)]">
+              <img src={posLogo} alt="POS System" className="block h-24 w-24 object-contain" />
             </div>
           </div>
 
