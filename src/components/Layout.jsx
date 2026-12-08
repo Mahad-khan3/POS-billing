@@ -186,9 +186,9 @@ export default function Layout() {
           sidebarOpen ? 'translate-x-0' : '-translate-x-[110%]'
         } ${desktopSidebarOpen ? 'lg:translate-x-0' : 'lg:-translate-x-[110%]'}`}
       >
-        <div className="flex items-center justify-between px-4 py-4">
+        <div className="flex items-center justify-between px-4 pt-7 pb-4">
           <div className="flex flex-1 items-center justify-center">
-            <img src={logo} alt="POS System" className="block h-20 w-20 object-contain" />
+            <img src={logo} alt="POS System" className="block h-28 w-28 object-contain" />
           </div>
           <button
             aria-label="Close sidebar"
