@@ -9,6 +9,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.jsx';
+import logo from '../assets/logo.png';
 
 const highlights = [
   'Real-time sales & inventory tracking',
@@ -44,14 +45,12 @@ export default function Login() {
         <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-white/10 blur-2xl" />
         <div className="pointer-events-none absolute -bottom-24 -left-16 h-72 w-72 rounded-full bg-black/20 blur-2xl" />
 
-        <div className="relative flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white/15 text-xl font-bold backdrop-blur">
-            P
-          </div>
-          <div>
-            <p className="text-lg font-bold tracking-tight">POS System</p>
-            <p className="text-xs uppercase tracking-[0.2em] text-white/60">Store Manager</p>
-          </div>
+        <div className="relative flex items-center">
+          <img
+            src={logo}
+            alt="POS System"
+            className="block w-full max-w-[300px] object-contain drop-shadow-[0_10px_30px_rgba(0,0,0,0.35)]"
+          />
         </div>
 
         <div className="relative max-w-md">
@@ -79,11 +78,10 @@ export default function Login() {
       {/* Form panel */}
       <div className="flex items-center justify-center p-6 sm:p-10">
         <div className="w-full max-w-md">
-          <div className="mb-8 flex items-center gap-3 lg:hidden">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#7A0A1E] to-[#5C0716] text-lg font-bold text-white">
-              P
+          <div className="mb-8 flex items-center justify-center lg:hidden">
+            <div className="inline-flex items-center justify-center rounded-2xl bg-gradient-to-br from-[#7A0A1E] to-[#5C0716] px-6 py-4 shadow-[0_14px_30px_-12px_rgba(122,10,30,0.8)]">
+              <img src={logo} alt="POS System" className="block h-12 w-auto object-contain" />
             </div>
-            <p className="text-lg font-bold tracking-tight text-neutral-900">POS System</p>
           </div>
 
           <div className="rounded-2xl border border-black/5 bg-white p-6 shadow-xl sm:p-8">
